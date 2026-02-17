@@ -1,0 +1,271 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Sharing Platform</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#" id="homeLink">
+                <i class="fas fa-book-open me-2"></i>
+                NotesShare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navHome">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navBrowse">Browse Notes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navUpload">Upload</a>
+                    </li>
+                </ul>
+                <div class="d-flex" id="authButtons">
+                    <button class="btn btn-outline-light me-2" id="loginBtn">Login</button>
+                    <button class="btn btn-light" id="registerBtn">Sign Up</button>
+                </div>
+                <div class="d-none" id="userMenu">
+                    <div class="dropdown">
+                        <button class="btn btn-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName"></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#" id="profileLink">Profile</a></li>
+                            <li><a class="dropdown-item" href="#" id="bookmarksLink">Bookmarks</a></li>
+                            <li><a class="dropdown-item" href="#" id="myNotesLink">My Notes</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutLink">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4" id="mainContent">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="registerModalLabel">Create Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="regUsername" class="form-label">Username *</label>
+                                <input type="text" class="form-control" id="regUsername" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="regEmail" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="regEmail" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="regPassword" class="form-label">Password * (min 6 characters)</label>
+                                <input type="password" class="form-control" id="regPassword" required minlength="6">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="regFullName" class="form-label">Full Name</label>
+                                <input type="text" class="form-control" id="regFullName">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="regCollege" class="form-label">College/University</label>
+                                <input type="text" class="form-control" id="regCollege">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="regCourse" class="form-label">Course</label>
+                                <input type="text" class="form-control" id="regCourse">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="regYear" class="form-label">Year</label>
+                                <select class="form-control" id="regYear">
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast for notifications -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="notificationToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body"></div>
+        </div>
+    </div>
+
+
+
+
+        <!-- Professional Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <i class="fas fa-book-open me-2"></i>
+                        <span>NotesShare</span>
+                    </div>
+                    <p class="footer-description">
+                        Share and discover study materials from students worldwide. Join our community of learners and educators today!
+                    </p>
+                    <div class="social-links">
+                        <a href="https://wa.me/2560991668889?text=Hello%20NotesShare%20Team" class="social-link whatsapp" target="_blank" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="social-link facebook" target="_blank" title="Facebook (Coming Soon)">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link twitter" target="_blank" title="Twitter (Coming Soon)">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link instagram" target="_blank" title="Instagram (Coming Soon)">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link linkedin" target="_blank" title="LinkedIn (Coming Soon)">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" id="footerHome"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li><a href="#" id="footerBrowse"><i class="fas fa-chevron-right me-2"></i>Browse Notes</a></li>
+                        <li><a href="#" id="footerUpload"><i class="fas fa-chevron-right me-2"></i>Upload Notes</a></li>
+                        <li><a href="#" id="footerAbout"><i class="fas fa-chevron-right me-2"></i>About Us</a></li>
+                        <li><a href="#" id="footerContact"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="footer-heading">Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" id="footerHelp"><i class="fas fa-chevron-right me-2"></i>Help Center</a></li>
+                        <li><a href="#" id="footerFAQ"><i class="fas fa-chevron-right me-2"></i>FAQ</a></li>
+                        <li><a href="#" id="footerPrivacy"><i class="fas fa-chevron-right me-2"></i>Privacy Policy</a></li>
+                        <li><a href="#" id="footerTerms"><i class="fas fa-chevron-right me-2"></i>Terms of Service</a></li>
+                        <li><a href="#" id="footerReport"><i class="fas fa-chevron-right me-2"></i>Report Issue</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h5 class="footer-heading">Contact Us</h5>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-phone-alt me-3"></i>
+                            <span>+256 0991 668889</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope me-3"></i>
+                            <span>support@notesshare.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt me-3"></i>
+                            <span>Kampala, Uganda</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="newsletter mt-4">
+                        <h6 class="text-white mb-3">Subscribe to Newsletter</h6>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email" id="newsletterEmail">
+                            <button class="btn btn-primary" type="button" id="subscribeBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="footer-divider">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="copyright mb-0">
+                        &copy; 2026 NotesShare. All rights reserved.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="credit mb-0">
+                        Designed with <i class="fas fa-heart text-danger"></i> by 
+                        <span class="designer-name">BIZIWICK MVULA</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+</body>
+</html>
