@@ -18,7 +18,7 @@ A comprehensive platform for students to share and discover study materials.
 - Bootstrap 5
 
 ## Live Demo
-[Your Pxxl App URL will go here]
+[hold on...........]
 
 ## Author
 Designed by BIZIWICK MVULA
